@@ -1,4 +1,4 @@
-"""The connection to LGND Geo's MCP server: the server, the sign-in and a client."""
+"""The connection to Legend Geo's MCP server: the server, the sign-in and a client."""
 
 import os
 import sys
@@ -32,8 +32,8 @@ from tenacity import RetryCallState, retry, retry_if_exception_type, stop_after_
 
 URL_ENVIRONMENT_VARIABLE = "LGND_GEO_MCP_URL"
 """The environment variable that overrides the server URL."""
-DEFAULT_URL = "https://geo.lgnd.ai/mcp"
-"""The server URL used when none is given: LGND Geo's MCP server."""
+DEFAULT_URL = "https://geo.legend.earth/mcp"
+"""The server URL used when none is given: Legend Geo's MCP server."""
 SIGN_IN_TIMEOUT_SECONDS = 300.0
 """How long connecting waits for the browser or device sign-in to finish."""
 _CONNECT_TIMEOUT_SECONDS = SIGN_IN_TIMEOUT_SECONDS + 30
@@ -60,7 +60,7 @@ _DEVICE_CLIENT_IDS: dict[str, str] = {DEFAULT_URL: "client_01M5B3CATMJQ3PA2X25NJ
 
 
 def server_url(url: str | None = None) -> str:
-    """Return the URL of LGND Geo's MCP server.
+    """Return the URL of Legend Geo's MCP server.
 
     Args:
         url: A URL to use instead of the configured one.
@@ -237,7 +237,7 @@ class _DeviceOAuth(_OAuth):
             grant = await self._start_device_sign_in(http)
             link = grant.get("verification_uri_complete") or grant["verification_uri"]
             print(
-                f"To sign in to LGND Geo, open {link} and confirm the code {grant['user_code']}.",
+                f"To sign in to Legend Geo, open {link} and confirm the code {grant['user_code']}.",
                 flush=True,
             )
             self._poll_interval = grant.get("interval", self._poll_interval)
@@ -437,7 +437,7 @@ def _device_client_id(mcp_url: str) -> str:
 def auth(
     url: str | None = None, *, token_directory: str | Path | None = None
 ) -> OAuth | ClientCredentialsOAuthProvider | BearerAuth:
-    """Return the sign-in to LGND Geo's MCP server.
+    """Return the sign-in to Legend Geo's MCP server.
 
     With `LGND_GEO_API_KEY` set, this sends that API key with every request.
 
@@ -493,7 +493,7 @@ def auth(
 
 
 def client(url: str | None = None, *, token_directory: str | Path | None = None) -> Client:
-    """Return a FastMCP client for LGND Geo's MCP server, to call its tools from code.
+    """Return a FastMCP client for Legend Geo's MCP server, to call its tools from code.
 
     Args:
         url: The MCP server URL. Defaults to `server_url()`.

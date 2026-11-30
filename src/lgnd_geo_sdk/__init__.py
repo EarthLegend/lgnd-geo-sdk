@@ -1,6 +1,6 @@
-"""The Python SDK for LGND Geo.
+"""The Python SDK for Legend Geo.
 
-The core here signs in and connects to LGND Geo's MCP server; it needs no agent framework.
+The core here signs in and connects to Legend Geo's MCP server; it needs no agent framework.
 A framework's adapter is a submodule named after it, installed with the extra of the same name:
 `lgnd_geo_sdk.pydantic_ai.toolset()`, with `lgnd-geo-sdk[pydantic-ai]`.
 

@@ -1,4 +1,4 @@
-"""The Pydantic AI adapter: LGND Geo's MCP server as a toolset."""
+"""The Pydantic AI adapter: Legend Geo's MCP server as a toolset."""
 
 import importlib
 import sys

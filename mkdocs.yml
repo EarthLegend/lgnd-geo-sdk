@@ -1,7 +1,7 @@
 # The documentation site: `make docs-serve` to preview, `make docs` to build. The API reference
 # is generated from the docstrings (mkdocstrings); the docs workflow publishes to GitHub Pages.
 site_name: lgnd-geo-sdk
-site_description: "The Python SDK for LGND Geo: its tools for AI agents and your own code"
+site_description: "The Python SDK for Legend Geo: its tools for AI agents and your own code"
 site_author: LGND
 site_url: https://earthlegend.github.io/lgnd-geo-sdk/
 repo_url: https://github.com/EarthLegend/lgnd-geo-sdk

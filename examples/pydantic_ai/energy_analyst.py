@@ -29,7 +29,7 @@ My coverage area is Illinois."""
 
 
 def build_agent(tools: AbstractToolset, model: str = "anthropic:claude-opus-5-5") -> Agent:
-    """Return the agent, with LGND Geo's tools."""
+    """Return the agent, with Legend Geo's tools."""
     return Agent(
         model,
         toolsets=[tools],

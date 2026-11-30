@@ -1,6 +1,6 @@
 """A tool error reaches the model as text it can act on, so it can correct the call and retry.
 
-LGND Geo's tools refuse a call with `CODE: message`, where the message says what to give
+Legend Geo's tools refuse a call with `CODE: message`, where the message says what to give
 instead. Here an in-process MCP server refuses the first call; the model must see that text.
 """
 

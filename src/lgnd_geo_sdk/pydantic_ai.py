@@ -1,4 +1,4 @@
-"""LGND Geo's MCP server as a Pydantic AI toolset.
+"""Legend Geo's MCP server as a Pydantic AI toolset.
 
 Needs the `pydantic-ai` extra: `pip install "lgnd-geo-sdk[pydantic-ai]"`.
 """
@@ -17,7 +17,7 @@ except ImportError as error:
 
 
 def toolset(url: str | None = None, *, token_directory: str | Path | None = None) -> MCPToolset:
-    """Return LGND Geo's MCP server as a Pydantic AI toolset.
+    """Return Legend Geo's MCP server as a Pydantic AI toolset.
 
     The server's instructions, which say how its tools fit together, are passed to the model.
     Use Pydantic AI's toolset methods to narrow it: `.filtered(...)` to allow only some tools,

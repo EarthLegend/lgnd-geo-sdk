@@ -103,7 +103,7 @@ def test_connecting_the_client_waits_for_the_browser_sign_in(tmp_path):
     assert client(token_directory=tmp_path)._init_timeout > SIGN_IN_TIMEOUT_SECONDS
 
 
-# A sign-in server for the refresh tests: LGND Geo's MCP server names its authorization server in
+# A sign-in server for the refresh tests: Legend Geo's MCP server names its authorization server in
 # its metadata, and that server, on another host, issues the tokens.
 MCP_URL = "https://geo.test/mcp"
 AUTHORIZATION_SERVER = "https://auth.test"
@@ -122,7 +122,7 @@ def sign_in_server(sent: list[httpx2.Request]) -> httpx2.MockTransport:
                     json={
                         "resource": MCP_URL,
                         "authorization_servers": [AUTHORIZATION_SERVER],
-                        # As LGND Geo advertises them: a person's scopes.
+                        # As Legend Geo advertises them: a person's scopes.
                         "scopes_supported": ["openid", "profile", "email", "offline_access"],
                     },
                 )
