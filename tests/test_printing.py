@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 from pydantic_ai import Agent
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.models.function import AgentInfo, DeltaThinkingPart, DeltaToolCall, FunctionModel
@@ -20,6 +21,11 @@ def server() -> FastMCP:
     def user_identity_get() -> str:
         """Who is signed in."""
         return "usr_1"
+
+    @mcp.tool
+    def discover_area_view(index: str) -> str:
+        """View an area."""
+        raise ToolError(f"MOVE_REFUSED: `index` is naip or s2, not {index}")
 
     return mcp
 
@@ -53,3 +59,20 @@ async def test_a_run_prints_the_models_thinking_before_its_tool_call(capsys):
     out = capsys.readouterr().out
     assert out.index("I should check who is signed in.") < out.index("→ user_identity_get")
     assert out.index("→ user_identity_get") < out.index("You are usr_1.")
+
+
+async def test_a_refused_call_prints_as_refused(capsys):
+    async def model(messages, _info: AgentInfo):
+        """Call the tool with a wrong index; once it is refused, answer."""
+        if len(messages) == 1:
+            yield {0: DeltaToolCall(name="discover_area_view", json_args='{"index": "landsat"}')}
+        else:
+            yield "Refused."
+
+    agent = Agent(FunctionModel(stream_function=model), toolsets=[MCPToolset(server())])
+
+    await run_and_print(agent, "look at the area")
+
+    out = capsys.readouterr().out
+    assert "✗ refused" in out
+    assert "✓ done" not in out
