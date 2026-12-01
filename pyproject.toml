@@ -32,7 +32,7 @@ pydantic-ai = [
 [dependency-groups]
 dev = [
     "fastmcp-slim[server]>=4.1.2",
-    "pydantic-ai-slim[anthropic,mcp]>=2.53.0",
+    "pydantic-ai-slim[anthropic,mcp]>=2.69.0",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "ruff>=0.6",

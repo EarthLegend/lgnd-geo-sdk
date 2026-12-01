@@ -12,11 +12,11 @@ from pydantic_ai.messages import (
     PartDeltaEvent,
     PartEndEvent,
     PartStartEvent,
-    RetryPromptPart,
     TextPart,
     TextPartDelta,
     ThinkingPart,
     ThinkingPartDelta,
+    is_retry,
 )
 
 # Thinking is printed dim, to tell it from the answer, when the output is a terminal.
@@ -35,7 +35,7 @@ async def run_and_print(agent: Agent, question: str) -> None:
             if isinstance(event, FunctionToolCallEvent):
                 print(f"\n→ {event.part.tool_name} {event.part.args_as_json_str()}", flush=True)
             elif isinstance(event, FunctionToolResultEvent):
-                failed = isinstance(event.part, RetryPromptPart)
+                failed = is_retry(event.part)
                 print(f"  {'✗ refused' if failed else '✓ done'}", flush=True)
             elif isinstance(event, PartStartEvent) and isinstance(event.part, ThinkingPart):
                 print(f"\n{DIM}{event.part.content}", end="", flush=True)

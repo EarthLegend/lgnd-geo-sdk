@@ -11,9 +11,9 @@ from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.messages import (
     ModelMessage,
     ModelResponse,
-    RetryPromptPart,
     TextPart,
     ToolCallPart,
+    is_retry,
 )
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
@@ -39,7 +39,7 @@ async def test_a_refused_call_is_sent_back_to_the_model_with_the_servers_text():
     def model(messages: list[ModelMessage], _info: AgentInfo) -> ModelResponse:
         """Call with a wrong index, then with the one the refusal asks for, then answer."""
         calls = [p for m in messages for p in m.parts if isinstance(p, ToolCallPart)]
-        seen.extend(str(p.content) for p in messages[-1].parts if isinstance(p, RetryPromptPart))
+        seen.extend(str(p.content) for p in messages[-1].parts if is_retry(p))
         if not calls:
             return ModelResponse(parts=[ToolCallPart("discover_area_view", {"index": "landsat"})])
         if len(calls) == 1:
