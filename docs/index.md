@@ -1,9 +1,9 @@
 # lgnd-geo-sdk
 
-The Python SDK for LGND Geo: connect AI agents and your own code to LGND Geo's tools for
+The Python SDK for Legend Geo: connect AI agents and your own code to Legend Geo's tools for
 searching aerial and satellite imagery.
 
-- **Bring your own agent**: LGND Geo's tools as a toolset for your agent framework.
+- **Bring your own agent**: Legend Geo's tools as a toolset for your agent framework.
 - **Or no agent at all**: call the tools from your own code, with no model needed.
 
 ## Installation

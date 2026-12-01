@@ -1,4 +1,4 @@
-"""The examples run against a stand-in LGND Geo server."""
+"""The examples run against a stand-in Legend Geo server."""
 
 import importlib.util
 import sys

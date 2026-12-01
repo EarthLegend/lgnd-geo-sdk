@@ -1,6 +1,6 @@
 # lgnd-geo-sdk
 
-The Python SDK for [LGND Geo](https://lgnd.ai): connect AI agents and your own code to its
+The Python SDK for [Legend Geo](https://legend.earth): connect AI agents and your own code to its
 tools for searching aerial and satellite imagery.
 
 - [**Documentation**](https://earthlegend.github.io/lgnd-geo-sdk/)

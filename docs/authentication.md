@@ -25,7 +25,7 @@ when they expire.
 
 Use this when the code runs where it cannot open a browser, such as a remote server. The first
 connection prints a link and a code. Open the link in a browser on any machine, sign in and confirm
-the code, and the code carries on. A server other than LGND Geo's needs
+the code, and the code carries on. A server other than Legend Geo's needs
 `LGND_GEO_DEVICE_CLIENT_ID`, the OAuth client its headless sign-in uses.
 
 ## Browser sign-in
@@ -38,5 +38,5 @@ without signing in again. Pass `token_directory=...` to keep them elsewhere.
 
 ## Server
 
-The server is LGND Geo's MCP server, `https://geo.lgnd.ai/mcp`, unless the `LGND_GEO_MCP_URL`
+The server is Legend Geo's MCP server, `https://geo.legend.earth/mcp`, unless the `LGND_GEO_MCP_URL`
 environment variable or `url=...` names another.

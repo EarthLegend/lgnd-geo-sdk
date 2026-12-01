@@ -1,7 +1,7 @@
 [project]
 name = "lgnd-geo-sdk"
 version = "0.3.0"
-description = "The Python SDK for LGND Geo: its tools for AI agents and your own code"
+description = "The Python SDK for Legend Geo: its tools for AI agents and your own code"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "Apache-2.0"

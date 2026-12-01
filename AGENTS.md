@@ -1,6 +1,6 @@
 # Working in lgnd-geo-sdk
 
-The Python SDK for LGND Geo: connects agents and code to its MCP server
+The Python SDK for Legend Geo: connects agents and code to its MCP server
 (EarthLegend/agentic-platform). The core, `lgnd_geo_sdk.connection`, is the server URL, the
 sign-in (`auth()`) and a FastMCP client (`client()`). An agent framework's adapter hands those to the framework's own MCP support.
 Agent frameworks run agents; this package does not.

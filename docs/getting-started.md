@@ -1,6 +1,6 @@
 # Getting Started
 
-There are two ways to use LGND Geo's tools: bring your own agent and let it decide which tools to
+There are two ways to use Legend Geo's tools: bring your own agent and let it decide which tools to
 call, or call them yourself from your own code.
 
 ## With an agent
@@ -26,7 +26,7 @@ asyncio.run(main())
 
 ## Without an agent
 
-`client()` connects to LGND Geo and calls its tools. No model or API key needed.
+`client()` connects to Legend Geo and calls its tools. No model or API key needed.
 
 ```python
 import asyncio
