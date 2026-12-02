@@ -1,12 +1,12 @@
 [project]
 name = "lgnd-geo-sdk"
-version = "0.3.0"
+version = "0.3.1"
 description = "The Python SDK for Legend Geo: its tools for AI agents and your own code"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "LGND", email = "david@lgnd.ai" }]
+authors = [{ name = "Legend AI", email = "support@legend.earth" }]
 keywords = ["mcp", "agents", "ai", "geospatial", "pydantic-ai", "lgnd"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -21,6 +21,8 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://legend.earth"
+Documentation = "https://earthlegend.github.io/lgnd-geo-sdk/"
 Repository = "https://github.com/EarthLegend/lgnd-geo-sdk"
 Issues = "https://github.com/EarthLegend/lgnd-geo-sdk/issues"
 
